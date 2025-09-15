@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OndeAbastecer?</title>
+
+</head>
+<body>
+    <!--o consumo necessário em litros para o deslocamento da casa para o trabalho-->
+    <!--O local mais acessível para abastecimento de combustível-->  
+    <!--A média de valores de preços de combustível na região pesquisada-->  
+    <!--O gasto diário com combustível-->
+   
+
+<script>
+do{
+let dist = parseFloat(prompt("Qual a distância percorrida da sua casa até seu trabalho?"));
+if (isNaN(dist)) {
+    alert("Distância inválida. Por favor, digite um número.");
+}
+} while(isNaN(dist));
+
+do{
+let consumo = parseFloat(prompt("Qual o consumo médio de seu veículo?"));
+if (isNaN(consumo)) {
+    alert("Consumo inválido. Por favor, digite um número.");
+}
+}while(isNaN(consumo));
+
+//Razão entre a distância percorrida da casa até o trabalho e o consumo médio do veículo.
+
+var consumo_Necessario_Litros=parseFloat(dist/consumo);
+
+// funções auxiliares
+function quebraLinha() {
+    document.write("<br>");
+}
+function mostra(mensagem) {
+    document.write(mensagem);
+    quebraLinha ()
+}
+do{
+let quantidadePosto = parseInt(prompt("Em quantos postos você pesquisou?"));
+if (isNaN(quantidadePosto) || quantidadePosto <= 0) {
+    alert("Quantidade inválida. Digite um número inteiro maior que zero.");
+}
+} while(isNaN(quantidadePosto));
+
+// Inicializa variáveis para encontrar o menor preço
+let menorPreco = null;
+let postoMaisBarato = 0;
+let somaPreco = 0;
+let preço = 0;
+
+// Loop para coletar preços e identificar o menor
+for (let i = 1; i <= quantidadePosto; i++) {
+do{
+  preco = parseFloat(prompt(`Digite o valor encontrado no posto ${i}:`));
+  console.log(`Posto ${i}: R$${preco.toFixed(2)}`);
+  if (isNaN(preco)) {
+        alert(`Valor inválido para o posto ${i}. Digite um número.`);
+    }
+}while(isNaN(preco));
+
+    alert(`Posto ${i}: R$ ${preco.toFixed(2)}`);
+somaPreco += preco;
+
+  if (menorPreco === null || preco < menorPreco) {
+        menorPreco = preco;
+        postoMaisBarato = i;
+    }
+}
+//Exiba o posto mais barato
+console.log(`O menor preço foi encontrado no posto ${postoMaisBarato}: R$ ${menorPreco.toFixed(2)}`);
+
+//Exiba a soma total dos preços
+console.log(`A soma de todos os preços pesquisados é: R$ ${somaPreco.toFixed(2)}`);
+
+// Calculo de média e gasto diário (ida/volta)
+
+let mediaPreco = somaPreco / quantidadePosto;
+console.log(`A média dos preços pesquisados é: R$ ${mediaPreco.toFixed(2)}`);
+
+var gasto_Diario = parseFloat(2*(consumo*menorPreco));
+console.log(`O gasto diário (ida/volta) é R$ ${gasto_Diario}`);
+
+// Exibe as mensagens na tela
+mostra(`🛞 O consumo necessário é: <strong>${consumo_Necessario_Litros.toFixed(2)} litros</strong>`);
+mostra(`⛽ O menor valor pesquisado é: <strong>R$ ${menorPreco.toFixed(2)}</strong> (Posto ${postoMaisBarato})`);
+mostra(`📊 A média dos valores pesquisados é: <strong>R$ ${mediaPreco.toFixed(2)}</strong>`);
+mostra(`💸 O gasto diário (ida e volta) é: <strong>R$ ${gasto_Diario.toFixed(2)}</strong>`);
+//Falta desafio do inglês.
+
+</script>
+
+</body>
+</html>
